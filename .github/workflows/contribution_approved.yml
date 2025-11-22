@@ -8,7 +8,7 @@ concurrency: add_internships
 
 jobs:
   run-python-script:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: github.event.label.name == 'approved'
 
     steps:
@@ -47,13 +47,17 @@ jobs:
           branch: dev
 
       - name: Auto Close Issue
-        run: gh issue close --comment "Your contribution was accepted. Auto-closing issue" ${{ github.event.issue.number }}
+        run: gh issue close --comment "Your contribution was accepted. 
+          Auto-closing issue" ${{ github.event.issue.number }}
         if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Problem With Action
-        run: gh issue comment ${{ github.event.issue.number }} --body "There was an error with our github action. Error - ${{ steps.python_script.outputs.error_message }} ${{ steps.python_script_readme.outputs.error_message }}"
+        run: gh issue comment ${{ github.event.issue.number }} --body "There was
+          an error with our github action. Error - ${{ 
+          steps.python_script.outputs.error_message }} ${{ 
+          steps.python_script_readme.outputs.error_message }}"
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
